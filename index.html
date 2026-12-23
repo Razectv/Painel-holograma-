@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FF MAX HOLOGRAMA • Portal</title>
+  <style>
+    :root {
+      --bg: #0B0D10;
+      --card: #14181F;
+      --border: #2A313C;
+      --amber: #FF9A1F;
+      --amber-dark: #E66A00;
+      --gold: #FFB84D;
+      --text: #F3F5F8;
+      --muted: #9AA4B2;
+      --ok: #22C55E;
+      --err: #EF4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,154,31,0.18), transparent 45%),
+        linear-gradient(rgba(255,184,77,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,184,77,0.03) 1px, transparent 1px),
+        var(--bg);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .box {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border: 1px solid rgba(255,154,31,0.35);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--gold);
+      border: 1px solid rgba(255,184,77,0.35);
+      background: rgba(255,154,31,0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0; font-size: 22px; color: var(--gold); }
+    p { margin: 6px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    label { display: block; margin-top: 16px; margin-bottom: 6px; font-size: 13px; color: var(--text); font-weight: 600; }
+    input {
+      width: 100%;
+      font-size: 16px; /* evita zoom automático no celular */
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus { border-color: var(--amber); }
+    .btn {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #0B0D10;
+      background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+    }
+    .btn-ghost {
+      width: 100%;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      background: transparent;
+    }
+    .err { margin-top: 10px; font-size: 13px; color: var(--err); min-height: 18px; }
+    .hidden { display: none; }
+    .card-info {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .status { color: var(--ok); font-size: 12px; font-weight: 700; }
+    .wa {
+      display: block;
+      margin-top: 14px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 13px;
+      color: var(--ok);
+    }
+  </style>
+</head>
+<body>
+  <!-- TELA 1: LOGIN POR KEY -->
+  <div id="loginScreen" class="box">
+    <span class="tag">LOJA-XIT • PORTAL</span>
+    <h1>FF MAX HOLOGRAMA</h1>
+    <p>Digite sua key de acesso para liberar o download do arquivo e fazer a injeção manual.</p>
+
+    <label for="keyInput">Key de acesso</label>
+    <input id="keyInput" type="text" autocomplete="off" placeholder="Ex.: FFMAX-HOLO-2026-XIT" />
+
+    <button class="btn" onclick="entrar()">LOGAR</button>
+    <div id="loginErr" class="err"></div>
+
+    <a class="wa" href="https://wa.me/5565996674273" target="_blank" rel="noopener">
+      Suporte WhatsApp: (65) 99667-4273
+    </a>
+  </div>
+
+  <!-- TELA 2: ÁREA DO ARQUIVO -->
+  <div id="panelScreen" class="box hidden">
+    <span class="status">● ACESSO LIBERADO</span>
+    <h1 style="margin-top:6px;">ARQUIVO FF MAX HOLOGRAMA</h1>
+    <p>Baixe o arquivo abaixo e faça a substituição manual no ZArchiver.</p>
+
+    <div class="card-info">
+      <div style="font-weight:700;">Pacote: ff-max-holograma.zip</div>
+      <p style="margin-top:4px;">Após baixar, abra no ZArchiver, extraia se necessário e mova para a pasta de dados do jogo.</p>
+    </div>
+
+    <button class="btn" onclick="baixarArquivo()">BAIXAR ARQUIVO</button>
+    <button class="btn-ghost" onclick="sair()">SAIR</button>
+
+    <div id="dlMsg" class="err" style="color:var(--gold);"></div>
+  </div>
+
+  <script>
+    // Key padrão para o portal (lembrete: em HTML puro, quem inspecionar o código consegue ver)
+    const KEY_PADRAO = "FFMAX-HOLO-2026-XIT";
+
+    // Troque pelo link direto do seu arquivo (.zip / pacote) hospedado
+    const URL_ARQUIVO = "https://github.com/Razectv/Painel-holograma-/blob/main/HOLOVIP-S7X-2.0.zip";
+
+    function entrar() {
+      const digitada = document.getElementById("keyInput").value.trim();
+      const err = document.getElementById("loginErr");
+
+      if (digitada === KEY_PADRAO) {
+        err.textContent = "";
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("panelScreen").classList.remove("hidden");
+      } else {
+        err.textContent = "Key inválida. Confira e tente novamente.";
+      }
+    }
+
+    function baixarArquivo() {
+      const msg = document.getElementById("dlMsg");
+      if (!URL_ARQUIVO || URL_ARQUIVO.includes("SEU-LINK-DO-ARQUIVO-AQUI")) {
+        msg.textContent = "Configure URL_ARQUIVO dentro do index.html antes de liberar.";
+        return;
+      }
+      msg.textContent = "Iniciando download...";
+      const a = document.createElement("a");
+      a.href = URL_ARQUIVO;
+      a.download = "ff-max-holograma.zip";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function sair() {
+      document.getElementById("keyInput").value = "";
+      document.getElementById("dlMsg").textContent = "";
+      document.getElementById("panelScreen").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
